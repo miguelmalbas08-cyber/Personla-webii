@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDIHS - Santa Domingo Integrated High School</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: blue;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header img {
+            width: 150px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        nav {
+            background: blue;
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            background: blue;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            background: darkblue;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: powderblue;
+            min-width: 160px;
+            max-height: 350px;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .dropdown-content a {
+            color: midnightblue;
+            background: powderblue;
+            padding: 12px;
+        }
+
+        .dropdown-content a:hover {
+            background: lightblue;
+        }
+
+        .dropdown:hover .dropdown-content,
+        .dropdown:focus-within .dropdown-content {
+            display: block;
+        }
+
+        .container {
+            display: flex;
+            min-height: 500px;
+        }
+
+        aside {
+            width: 220px;
+            padding: 20px;
+            background: lightblue;
+            flex-shrink: 0;
+        }
+
+        aside a {
+            display: block;
+            color: midnightblue;
+            text-decoration: none;
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        aside a:hover {
+            background-color: blue;
+            color: white;
+        }
+
+        main {
+            flex: 1;
+            padding: 30px;
+            background: white;
+            min-width: 0;
+        }
+
+        main h2 {
+            color: midnightblue;
+        }
+
+        footer {
+            background: blue;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media screen and (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            .dropdown-content {
+                position: static;
+            }
+
+            main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="MIG.jpg" alt="SDIHS Logo">
+        <h1>Santa Domingo Integrated High School</h1>
+        <p>Barangay Santa Domingo, Santa Rosa City, Laguna</p>
+    </header>
+
+    <nav>
+        <ul>
+
+            <li>
+                <a href="http://127.0.0.1:24670/main/0/storage/emulated/0/index.html">Home</a>
+            </li>
+
+            <!-- TERM 1 DROPDOWN -->
+            <li class="dropdown">
+                <a href="#">Term 1</a>
+
+                <div class="dropdown-content">
+                    <a href="#">Visual Arts</a>
+                </div>
+            </li>
+
+            <!-- TERM 2 DROPDOWN -->
+            <li class="dropdown">
+                <a href="#">Term 2</a>
+
+                <div class="dropdown-content">
+                    <a href="Act1.html">Activity 1</a>
+                    <a href="Act2.html">Activity 2</a>
+                    <a href="Act3.html">Activity 3</a>
+                    <a href="Act4.html">Activity 4</a>
+                    <a href="act5.html">Activity 5</a>
+                    <a href="Act6 - Copy.html">Activity 6</a>
+                    <a href="act7 list.html">Activity 7</a>
+                    <a href="Act8.html">Activity 8</a>
+                    <a href="Act9.html">Activity 9</a>
+                    <a href="Act10.html">Activity 10</a>
+                </div>
+            </li>
+
+            <!-- TERM 3: ONE CLICK -->
+            <li>
+                <a href="#" onclick="showPage('goodbye'); return false;">
+                    Term 3
+                </a>
+            </li>
+
+            <!-- ABOUT: DIRECT FACEBOOK LINK -->
+            <li>
+                <a href="https://www.facebook.com/YOUR-FACEBOOK-LINK"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    About
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <aside>
+            <h3>Contents</h3>
+
+            <a href="#" onclick="showPage('mission'); return false;">Mission</a>
+            <a href="#" onclick="showPage('vision'); return false;">Vision</a>
+            <a href="#" onclick="showPage('core'); return false;">Core Values</a>
+            <a href="#" onclick="showPage('philosophy'); return false;">Philosophy</a>
+        </aside>
+
+        <main id="content">
+
+            <h2>Welcome to SDIHS!</h2>
+
+            <p>
+                Santa Domingo Integrated High School
+                is a place where students learn,
+                discover, and develop their skills.
+            </p>
+
+        </main>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Santa Domingo Integrated High School</p>
+        <p>All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        function showPage(section) {
+
+            const content = document.getElementById("content");
+
+            if (section === "mission") {
+
+                content.innerHTML = `
+                    <h2>Mission</h2>
+
+                    <p>
+                    To protect and promote the right of every Filipino
+                    to a quality, equitable, culture-based, and complete
+                    basic education where:
+                    </p>
+
+                    <ul>
+                        <li>Students learn in a child-friendly, gender-sensitive,
+                        safe, and motivating environment.</li>
+
+                        <li>Teachers facilitate learning and constantly
+                        nurture every learner.</li>
+
+                        <li>Administrators and staff, as stewards of the
+                        institution, ensure an enabling and supportive
+                        environment for effective learning to happen.</li>
+                    </ul>
+                `;
+
+            }
+
+            else if (section === "vision") {
+
+                content.innerHTML = `
+                    <h2>Vision</h2>
+
+                    <p>
+                    We dream of Filipinos who passionately love their
+                    country and whose competencies and values enable
+                    them to realize their full potential and contribute
+                    meaningfully to building the nation.
+                    </p>
+
+                    <p>
+                    We are a learner-centered public institution,
+                    the Department of Education continuously improves
+                    itself to better serve its stakeholders.
+                    </p>
+                `;
+
+            }
+
+            else if (section === "core") {
+
+                content.innerHTML = `
+                    <h2>Core Values</h2>
+
+                    <h3>MAKA-DIYOS</h3>
+                    <h3>MAKA-TAO</h3>
+                    <h3>MAKA-KALIKASAN</h3>
+                    <h3>MAKA-BANSA</h3>
+                `;
+
+            }
+
+            else if (section === "philosophy") {
+
+                content.innerHTML = `
+                    <h2>Philosophy</h2>
+
+                    <p>
+                    These philosophies shape the principles that
+                    guide teaching and learning in the education system.
+                    </p>
+
+                    <h2>Perennialism</h2>
+                    <h3>Progressivism</h3>
+                    <h3>Reconstructionism</h3>
+                    <h3>Existentialism</h3>
+                    <h3>Pragmatism</h3>
+                    <h3>Rationalism</h3>
+                    <h3>Utilitarianism</h3>
+                    <h3>Empiricism</h3>
+                `;
+
+            }
+
+            // TERM 3 PAGE
+            else if (section === "goodbye") {
+
+                content.innerHTML = `
+                    <h2>Term 3</h2>
+                    <p>Welcome to Term 3!</p>
+                    <p>Goodbye.</p>
+                `;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
